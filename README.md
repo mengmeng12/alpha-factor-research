@@ -2,7 +2,7 @@
 
 **How much new information does the next factor add?** This repository follows candidate signals from explicit formulas through cross-sectional evaluation, redundancy tests and, eventually, budget-constrained automated discovery.
 
-**Current status** · 20 price-based candidates implemented. The pilot runs on six weekly equity series. Larger-universe validation, spanning regressions and net portfolio returns remain open.
+**Current status** · 20 price-based candidates implemented. The offline pilot runs on six weekly equity series. The next step is a daily equity pilot with the FRE 7241 course data while WRDS access is pending. Larger-universe validation, spanning regressions and net portfolio returns remain open.
 
 [First notebook](01_momentum.ipynb) · [Factor catalog](FACTORS.md) · [Research plan and references](PLAN.md)
 
@@ -40,7 +40,19 @@ The bundled Plotly stocks panel contains 105 weekly observations across six tech
 
 These figures check the calculation on a small, selected universe. A positive sample mean alone gives little evidence of predictive power. This exercise excludes trading costs, delisted securities and historical universe selection. Repeated inspection makes this a development exercise. The research holdout stays separate.
 
-## Next experiment · 49 industries
+## Next experiment · FRE 7241 daily equities
+
+Use the course OHLCV records to check the supplied price and return matrices for missing sessions, forward fills and corporate actions. Treat the sample as exploratory until historical membership and adjustments are verified. Keep course data local. The current runner needs a prepared wide price CSV. It does not read RData or enforce an end date.
+
+For the first daily run, prepare a panel restricted to 1989–2017 before invoking the runner. The first year provides warm-up observations. The example below uses a provisional minimum of 100 paired stocks. Record the coverage before interpreting any IC.
+
+```bash
+python run.py --prices data/fre7241_prices_through_2017.csv --start 1990-01-01 --split 2010-01-01 --min-assets 100 --all --out runs/fre7241_batch01
+```
+
+The [100-factor plan](PLAN.md#allocation) reserves F81–F90 for intraday signals and F91–F100 for liquidity. F91–F95 can use daily OHLCV after the input layer is extended. The current `--all` flag evaluates F01–F20 only. CRSP, Compustat, I/B/E/S and NYSE TAQ are planned research sources subject to access. Keep the 2018–2025 holdout sealed.
+
+## Optional comparison · 49 industries
 
 Use the **49 Industry Portfolios [Daily]** CSV ZIP in the [Kenneth French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html). Keep the original archive and its download date locally. The importer reads the first value-weighted table, converts percent returns to decimals, checks gaps, builds wealth indices and excludes observations after 2017 from the exported panel. This is a different universe and bar frequency. The same 12 bars now cover 12 trading observations.
 
