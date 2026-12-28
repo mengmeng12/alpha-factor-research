@@ -2,7 +2,11 @@
 
 **How much new information does the next factor add?** This repository follows candidate signals from explicit formulas through cross-sectional evaluation, redundancy tests and, eventually, budget-constrained automated discovery.
 
-**Current status** · 20 price-based candidates implemented. The offline pilot runs on six weekly equity series. The next step is a daily equity pilot with the FRE 7241 course data while WRDS access is pending. Larger-universe validation, spanning regressions and net portfolio returns remain open.
+**Monthly study** · Of 45 price, risk and liquidity candidates, one passed all four development checks and none passed all four in the previously examined review period. The final holdout remains sealed.
+
+[Qualification criteria](QUALIFICATION.md) · [Results for all 45 signals](VALIDATION.md) · [Monthly formulas and sources](SPECIFICATIONS.md)
+
+**Public code** · The six-stock weekly pilot demonstrates the first 20 signals. The local monthly study uses revised specifications and a larger course panel.
 
 [First notebook](01_momentum.ipynb) · [Factor catalog](FACTORS.md) · [Research plan and references](PLAN.md)
 
